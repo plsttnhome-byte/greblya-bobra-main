@@ -29,16 +29,16 @@ import {
   MAP_EMBED,
 } from "@/lib/contact";
 
-const logoBeaver = "/logo-beaver.png";
-const lakePath = "/5424883418631183514.jpg";
-const gazeboLakeView = "/5422820047622707406.jpg";
-const gazeboTable = "/5422820047622707398.jpg";
-const deckView = "/5422820047622707399.jpg";
-const greenZone = "/5422820047622707400.jpg";
-const mangalZone = "/5422820047622707401.jpg";
-const grillClose = "/5422820047622707402.jpg";
-const charcoalSet = "/5422820047622707403.jpg";
-const twoGazebos = "/5422820047622707408.jpg";
+const logoBeaver = { url: "/logo-beaver.png", alt: "Логотип Гребля Бобра" };
+const lakePath = { url: "/5424883418631183514.jpg", alt: "Озеро" };
+const gazeboLakeView = { url: "/5422820047622707406.jpg", alt: "Альтанка біля ставу" };
+const gazeboTable = { url: "/5422820047622707398.jpg", alt: "Дерев'яний стіл" };
+const deckView = { url: "/5422820047622707399.jpg", alt: "Вид з тераси" };
+const greenZone = { url: "/5422820047622707400.jpg", alt: "Зелена зона" };
+const mangalZone = { url: "/5422820047622707401.jpg", alt: "Мангальна зона" };
+const grillClose = { url: "/5422820047622707402.jpg", alt: "Гриль близьким планом" };
+const charcoalSet = { url: "/5422820047622707403.jpg", alt: "Вугілля та дрова" };
+const twoGazebos = { url: "/5422820047622707408.jpg", alt: "Дві альтанки" };
 
 
 const TITLE = "Альтанки «Гребля Бобра» — відпочинок біля ставу в с. Бобриця";
