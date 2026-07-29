@@ -135,36 +135,38 @@ const REVIEWS = [
 ];
 
 function CtaButtons({ compact = false }: { compact?: boolean }) {
-  // 1. Функція-захисник від подвійних швидких кліків
-  const handlePhoneClick = (e: React.MouseEvent) => {
-    const lastClick = Number(sessionStorage.getItem("last_phone_click") || 0);
-    const now = Date.now();
+  const handleTelegramClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Отримуємо username з TELEGRAM_LINK (витягуємо все після t.me/)
+    const username = TELEGRAM_LINK.split("t.me/")[1]?.replace("/", "");
     
-    // Якщо від минулого кліку минуло менше 1.5 секунди — блокуємо другий виклик
-    if (now - lastClick < 1500) {
+    // Перевіряємо, чи користувач на мобільному пристрої
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (isMobile && username) {
       e.preventDefault();
-    } else {
-      sessionStorage.setItem("last_phone_click", String(now));
+      // На мобільних відкриваємо напряму додаток Telegram
+      window.location.href = `tg://resolve?domain=PashaTimoshenko`;
     }
+    // На ПК нічого не перехоплюємо — спрацює звичайне https://t.me/ у новій вкладці
   };
 
   return (
     <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
-      {/* Дзвінок: додали onClick={handlePhoneClick} та показуємо номер на ПК */}
       <a
         href={TEL_LINK}
         className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-soft touch-manipulation select-none"
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
         <Phone className="h-5 w-5" />
-        {/* На мобільному покаже "Забронювати альтанку", а на ПК — сам номер телефону */}
         <span className="sm:hidden">Забронювати альтанку</span>
         <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
       </a>
 
-      {/* Telegram: прибрали target="_blank", щоб відкривалося одразу в застосунку */}
       <a
         href={TELEGRAM_LINK}
+        onClick={handleTelegramClick}
+        target="_blank"
+        rel="noopener noreferrer"
         className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary touch-manipulation select-none"
       >
         <MessageCircle className="h-4 w-4 text-sky-500" />
