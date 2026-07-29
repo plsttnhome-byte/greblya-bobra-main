@@ -213,13 +213,13 @@ function Index() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {/* Кнопка "Забронювати" — ТІЛЬКИ для телефонів (на ПК прихована) */}
             <a
               href={TEL_LINK}
               aria-label="Забронювати за телефоном"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary p-2.5 text-sm font-bold text-primary-foreground shadow-soft sm:px-4 sm:py-2.5 touch-manipulation select-none"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary p-2.5 text-sm font-bold text-primary-foreground shadow-soft sm:hidden touch-manipulation select-none"
             >
               <Phone className="h-4 w-4" />
-              <span className="hidden sm:inline">Забронювати</span>
             </a>
 
             <button
@@ -492,7 +492,7 @@ function Index() {
               </div>
 
               <div className="mt-5 flex flex-wrap gap-4">
-                
+
                {/* Telegram (на ПК виглядає широким, соковитим і вирівняним) */}
                 <a
                   href={TELEGRAM_LINK}
