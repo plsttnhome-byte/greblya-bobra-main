@@ -168,7 +168,7 @@ function CtaButtons({ compact = false }: { compact?: boolean }) {
 
       {/* Маленький юзернейм під телеграмом */}
       <div className={`text-xs text-muted-foreground ${compact ? "" : "text-center sm:text-left"}`}>
-        Або у Telegram: <span className="font-medium text-foreground">@PashaTimoshenok</span>
+        Або у Telegram: <span className="font-medium text-foreground">@PashaTimoshenko</span>
       </div>
     </div>
   );
