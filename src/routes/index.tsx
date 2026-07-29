@@ -484,7 +484,7 @@ function Index() {
               <div className="mt-8">
                 <a
                   href={TEL_LINK}
-                  className="inline-flex items-center gap-3 rounded-3xl bg-cream px-7 py-4 font-display text-2xl font-bold text-foreground shadow-lift sm:text-3xl touch-manipulation select-none hover:opacity-95 transition-opacity"
+                  className="hidden sm:inline-flex items-center gap-3 rounded-3xl bg-cream px-7 py-4 font-display text-2xl font-bold text-foreground shadow-lift sm:text-3xl touch-manipulation select-none hover:opacity-95 transition-opacity"
                 >
                   <Phone className="h-7 w-7 text-primary" />
                   {PHONE_DISPLAY}
