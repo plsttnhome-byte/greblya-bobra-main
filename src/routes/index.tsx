@@ -543,15 +543,15 @@ function Index() {
                 </div>
               </dl>
 
-              {/* Кнопка-посилання на Google Maps залишилась у формі красивої кнопки */}
+              {/* Кнопка прокладання маршруту в Google Maps */}
               <a
-                href={MAP_LINK}
+                href="https://www.google.com/maps/dir/?api=1&destination=%D0%93%D1%80%D0%B5%D0%B1%D0%BB%D1%8F+%D0%91%D0%BE%D0%B1%D1%80%D0%B0+%D0%91%D0%BE%D0%B1%D1%80%D0%B8%D1%86%D1%8F"
                 target="_blank"
-                rel="noreferrer"
-                className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl bg-cream px-5 py-4 text-center font-display text-base font-bold text-foreground shadow-lift hover:bg-cream/90 transition-colors"
+                rel="noopener noreferrer"
+                className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl bg-cream px-5 py-4 text-center font-display text-base font-bold text-foreground shadow-lift hover:bg-cream/90 transition-colors select-none touch-manipulation"
               >
-                <MapPin className="h-5 w-5 text-primary" />
-                Прокласти маршрут на Google Картах
+                <MapPin className="h-5 w-5 text-primary shrink-0" />
+                <span>Прокласти маршрут на Google Картах</span>
               </a>
             </div>
           </div>
