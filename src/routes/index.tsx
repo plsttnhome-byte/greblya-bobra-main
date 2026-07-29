@@ -137,24 +137,18 @@ const REVIEWS = [
 function CtaButtons({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
-      {/* 1. Кнопка дзвінка: Чистий HTML без JS-функцій (Safari це любить і не блокує) */}
-      <a
-        href={TEL_LINK}
-        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-soft touch-manipulation select-none sm:hidden"
-        style={{ WebkitTapHighlightColor: "transparent" }}
-      >
-        <Phone className="h-4 w-4" />
-        <span>Забронювати</span>
-      </a>
-
-      {/* Номер телефону — ТІЛЬКИ для ПК (на мобільному прихований за допомогою hidden sm:inline-flex) */}
-      <a
-        href={TEL_LINK}
-        className="hidden sm:inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-soft hover:opacity-90 transition-opacity select-none"
-      >
-        <Phone className="h-4 w-4" />
-        <span>{PHONE_DISPLAY}</span>
-      </a>
+  {/* Кнопка дзвінка (працює і на мобільних, і на ПК, і показує сам номер!) */}
+  <a
+    href={TEL_LINK}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-soft hover:opacity-90 transition-opacity select-none touch-manipulation"
+    style={{ WebkitTapHighlightColor: "transparent" }}
+  >
+    <Phone className="h-4 w-4 shrink-0" />
+    <span>{PHONE_DISPLAY}</span>
+  </a>
+</div>
 
       {/* 2. Кнопка Telegram: Стандартне посилання https://t.me/ без target="_blank" */}
       <a
