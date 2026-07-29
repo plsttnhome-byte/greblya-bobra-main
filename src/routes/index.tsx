@@ -540,7 +540,6 @@ function Index() {
                 Прокласти маршрут на Google Картах
               </a>
             </div>
-
           </div>
         </div>
       </section>
