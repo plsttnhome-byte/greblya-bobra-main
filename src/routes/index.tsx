@@ -134,38 +134,13 @@ const REVIEWS = [
   },
 ];
 
-import { useRef } from "react"; // Обов'язково додай цей імпорт на початку файлу!
-
 function CtaButtons({ compact = false }: { compact?: boolean }) {
-  const lastCallTapRef = useRef(0);
-
-  const handleTelClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const now = Date.now();
-    // Ігноруємо повторний тап, якщо він стався надто швидко після попереднього
-    if (now - lastCallTapRef.current < 1500) {
-      e.preventDefault();
-      return;
-    }
-    lastCallTapRef.current = now;
-  };
-
-  const handleTelegramClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const username = TELEGRAM_LINK.split("t.me/")[1]?.replace("/", "");
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
-    if (isMobile && username) {
-      e.preventDefault(); // Скасовує відкриття порожньої вкладки в Safari
-      window.location.href = `tg://resolve?domain=${username}`;
-    }
-  };
-
   return (
     <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
-      {/* 1. Кнопка дзвінка (додали виправлений тег <a) */}
+      {/* 1. Кнопка дзвінка: Чистий HTML без JS-функцій (Safari це любить і не блокує) */}
       <a
         href={TEL_LINK}
-        onClick={handleTelClick}
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-soft touch-manipulation select-none"
+        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-soft select-none"
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
         <Phone className="h-5 w-5" />
@@ -173,12 +148,11 @@ function CtaButtons({ compact = false }: { compact?: boolean }) {
         <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
       </a>
 
-      {/* 2. Кнопка Telegram (прибрали target="_blank", щоб Safari не створював порожні вкладки) */}
+      {/* 2. Кнопка Telegram: Стандартне посилання https://t.me/ без target="_blank" */}
       <a
         href={TELEGRAM_LINK}
-        onClick={handleTelegramClick}
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary touch-manipulation select-none"
+        className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary select-none"
+        style={{ WebkitTapHighlightColor: "transparent" }}
       >
         <MessageCircle className="h-4 w-4 text-sky-500" />
         Написати у Telegram
