@@ -23,7 +23,7 @@ import { Lightbox } from "@/components/Lightbox";
 import {
   PHONE_DISPLAY,
   TEL_LINK,
-  VIBER_LINK,
+  TELEGRAM_LINK,
   MAP_LINK,
   ROUTE_LINK,
   MAP_EMBED,
@@ -139,17 +139,17 @@ function CtaButtons({ compact = false }: { compact?: boolean }) {
     <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
       <a
         href={TEL_LINK}
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-bold text-primary-foreground shadow-lift transition-transform hover:-translate-y-0.5"
+        className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-5 py-3 text-sm font-bold text-cream touch-manipulation select-none"
       >
         <Phone className="h-5 w-5" />
         Забронювати альтанку
       </a>
       <a
-        href={VIBER_LINK}
+        href={TELEGRAM_LINK}
         className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary"
       >
         <MessageCircle className="h-4 w-4" />
-        Написати у Viber
+        Написати у Telegram
       </a>
     </div>
   );
@@ -202,7 +202,7 @@ function Index() {
             <a
               href={TEL_LINK}
               aria-label="Забронювати за телефоном"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary p-2.5 text-sm font-bold text-primary-foreground shadow-soft sm:px-4 sm:py-2.5"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary p-2.5 text-sm font-bold text-primary-foreground shadow-soft sm:px-4 sm:py-2.5 touch-manipulation select-none"
             >
               <Phone className="h-4 w-4" />
               <span className="hidden sm:inline">Забронювати</span>
@@ -464,7 +464,7 @@ function Index() {
 
               <a
                 href={TEL_LINK}
-                className="mt-7 inline-flex items-center gap-3 rounded-3xl bg-cream px-6 py-4 font-display text-xl font-bold text-foreground shadow-lift sm:text-2xl"
+                className="mt-7 inline-flex items-center gap-3 rounded-3xl bg-cream px-6 py-4 font-display text-xl font-bold text-foreground shadow-lift sm:text-2xl touch-manipulation select-none"
               >
                 <Phone className="h-6 w-6 text-primary" />
                 {PHONE_DISPLAY}
@@ -472,15 +472,15 @@ function Index() {
 
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
-                  href={VIBER_LINK}
+                  href={TELEGRAM_LINK}
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Viber
+                  Telegram
                 </a>
                 <a
                   href={TEL_LINK}
-                  className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-5 py-3 text-sm font-bold text-cream"
+                  className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-5 py-3 text-sm font-bold text-cream touch-manipulation select-none"
                 >
                   <Phone className="h-4 w-4" />
                   Забронювати
