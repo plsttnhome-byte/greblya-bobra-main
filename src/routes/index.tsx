@@ -163,8 +163,8 @@ function CtaButtons({ compact = false }: { compact?: boolean }) {
       >
         <MessageCircle className="h-5 w-5 shrink-0 text-sky-500" />
         <span className="flex flex-col text-left leading-tight">
-          <span className="text-sm font-semibold">Telegram</span>
-          <span className="text-xs text-muted-foreground font-normal">@PashaTimoshenok</span>
+          <span className="text-sm font-semibold">Написати в Telegram</span>
+          <span className="text-xs text-muted-foreground font-normal">@PashaTimoshenko</span>
         </span>
       </a>
     </div>
