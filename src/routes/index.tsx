@@ -459,77 +459,91 @@ function Index() {
           </div>
         </section>
 
-        {/* Contacts */}
-        <section id="contacts" className="bg-forest py-16 text-forest-foreground sm:py-24">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-2">
+       {/* Contacts */}
+      <section id="contacts" className="bg-forest py-16 text-forest-foreground sm:py-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            
+            {/* Ліва колонка: Текст та кнопки */}
             <div>
-              <h2 className="font-display text-3xl font-bold sm:text-4xl">Контакти та бронювання</h2>
-              <p className="mt-3 text-forest-foreground/80">
+              <h2 className="font-display text-3xl font-bold sm:text-4xl lg:text-5xl">
+                Контакти та бронювання
+              </h2>
+              <p className="mt-4 text-base text-forest-foreground/90 sm:text-lg">
                 Зателефонуйте — і ми підкажемо вільні дати та все розкажемо про відпочинок.
               </p>
 
-              <a
-                href={TEL_LINK}
-                className="mt-7 inline-flex items-center gap-3 rounded-3xl bg-cream px-6 py-4 font-display text-xl font-bold text-foreground shadow-lift sm:text-2xl touch-manipulation select-none"
-              >
-                <Phone className="h-6 w-6 text-primary" />
-                {PHONE_DISPLAY}
-              </a>
+              <div className="mt-8">
+                <a
+                  href={TEL_LINK}
+                  className="inline-flex items-center gap-3 rounded-3xl bg-cream px-7 py-4 font-display text-2xl font-bold text-foreground shadow-lift sm:text-3xl touch-manipulation select-none hover:opacity-95 transition-opacity"
+                >
+                  <Phone className="h-7 w-7 text-primary" />
+                  {PHONE_DISPLAY}
+                </a>
+              </div>
 
-              <div className="mt-4 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-4">
                 <a
                   href={TELEGRAM_LINK}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-bold text-primary-foreground hover:opacity-90 transition-opacity"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-5 w-5" />
                   Telegram
                 </a>
                 <a
                   href={TEL_LINK}
-                  className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-5 py-3 text-sm font-bold text-cream touch-manipulation select-none"
+                  className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-6 py-3.5 text-base font-bold text-cream touch-manipulation select-none hover:bg-cream/10 transition-colors"
                 >
-                  <Phone className="h-4 w-4" />
+                  <Phone className="h-5 w-5" />
                   Забронювати
                 </a>
               </div>
-
-              <dl className="mt-8 grid gap-3 text-sm">
-                <div className="flex items-center gap-3">
-                  <Clock className="h-4 w-4 shrink-0" />
-                  <span>
-                    <dt className="inline font-bold">Графік роботи: </dt>
-                    <dd className="inline">10:00 – 22:00 щодня</dd>
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <MapPin className="h-4 w-4 shrink-0" />
-                  <span>
-                    <dt className="inline font-bold">Адреса: </dt>
-                    <dd className="inline">с. Бобриця, Київська область</dd>
-                  </span>
-                </div>
-              </dl>
             </div>
 
-            <div className="overflow-hidden rounded-3xl shadow-lift">
-              <iframe
-                title="Карта — Альтанки «Гребля Бобра», с. Бобриця"
-                src="https://www.google.com/maps?q=%D0%91%D0%BE%D0%B1%D1%80%D0%B8%D1%86%D1%8F%2C%20%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C&output=embed"
-                loading="lazy"
-                className="h-80 w-full border-0 lg:h-full lg:min-h-[26rem]"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+            {/* Права колонка: Інформаційний блок замість карти */}
+            <div className="rounded-3xl border border-cream/20 bg-cream/10 p-8 shadow-lift sm:p-10 backdrop-blur-sm">
+              <h3 className="font-display text-2xl font-bold text-cream">
+                Деталі візиту
+              </h3>
+              
+              <dl className="mt-6 grid gap-6 text-base sm:text-lg">
+                <div className="flex items-start gap-4">
+                  <div className="rounded-2xl bg-cream/20 p-3 text-cream shrink-0">
+                    <Clock className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <dt className="font-bold text-cream">Графік роботи:</dt>
+                    <dd className="mt-1 text-forest-foreground/90">10:00 – 22:00 щодня</dd>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="rounded-2xl bg-cream/20 p-3 text-cream shrink-0">
+                    <MapPin className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <dt className="font-bold text-cream">Адреса:</dt>
+                    <dd className="mt-1 text-forest-foreground/90">с. Бобриця, Київська область</dd>
+                  </div>
+                </div>
+              </dl>
+
+              {/* Кнопка-посилання на Google Maps залишилась у формі красивої кнопки */}
               <a
                 href={MAP_LINK}
                 target="_blank"
                 rel="noreferrer"
-                className="block bg-cream px-4 py-3 text-center text-sm font-bold text-foreground"
+                className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl bg-cream px-5 py-4 text-center font-display text-base font-bold text-foreground shadow-lift hover:bg-cream/90 transition-colors"
               >
-                Відкрити на Google Картах
+                <MapPin className="h-5 w-5 text-primary" />
+                Прокласти маршрут на Google Картах
               </a>
             </div>
+
           </div>
-        </section>
+        </div>
+      </section>
       </main>
 
       <footer className="bg-foreground py-6 text-center text-sm text-cream/80">
