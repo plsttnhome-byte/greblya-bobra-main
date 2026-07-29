@@ -134,46 +134,53 @@ const REVIEWS = [
   },
 ];
 
+import { useRef } from "react"; // Обов'язково додай цей імпорт на початку файлу!
+
 function CtaButtons({ compact = false }: { compact?: boolean }) {
+  const lastCallTapRef = useRef(0);
+
+  const handleTelClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const now = Date.now();
+    // Ігноруємо повторний тап, якщо він стався надто швидко після попереднього
+    if (now - lastCallTapRef.current < 1500) {
+      e.preventDefault();
+      return;
+    }
+    lastCallTapRef.current = now;
+  };
+
   const handleTelegramClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     const username = TELEGRAM_LINK.split("t.me/")[1]?.replace("/", "");
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
     if (isMobile && username) {
-      e.preventDefault();
-      // На мобільному змінюємо location напряму, без нової вкладки
+      e.preventDefault(); // Скасовує відкриття порожньої вкладки в Safari
       window.location.href = `tg://resolve?domain=${username}`;
-    } else {
-      // На ПК відкриваємо у новій вкладці
-      window.open(TELEGRAM_LINK, "_blank", "noopener,noreferrer");
-      e.preventDefault();
     }
   };
 
   return (
     <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
-      {/* Кнопка дзвінка з повною ізоляцією тапів для Safari */}
+      {/* 1. Кнопка дзвінка (додали виправлений тег <a) */}
       <a
         href={TEL_LINK}
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-soft pointer-events-auto touch-none select-none active:opacity-80"
-        style={{ 
-          WebkitTapHighlightColor: "transparent",
-          WebkitUserSelect: "none"
-        }}
+        onClick={handleTelClick}
+        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-soft touch-manipulation select-none"
+        style={{ WebkitTapHighlightColor: "transparent" }}
       >
-        <Phone className="h-5 w-5 pointer-events-none" />
-        <span className="sm:hidden pointer-events-none">Забронювати альтанку</span>
-        <span className="hidden sm:inline pointer-events-none">{PHONE_DISPLAY}</span>
+        <Phone className="h-5 w-5" />
+        <span className="sm:hidden">Забронювати альтанку</span>
+        <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
       </a>
 
-      {/* Кнопка Telegram */}
+      {/* 2. Кнопка Telegram (прибрали target="_blank", щоб Safari не створював порожні вкладки) */}
       <a
         href={TELEGRAM_LINK}
         onClick={handleTelegramClick}
+        rel="noopener noreferrer"
         className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary touch-manipulation select-none"
-        style={{ WebkitTapHighlightColor: "transparent" }}
       >
-        <MessageCircle className="h-4 w-4 text-sky-500 pointer-events-none" />
+        <MessageCircle className="h-4 w-4 text-sky-500" />
         Написати у Telegram
       </a>
     </div>
