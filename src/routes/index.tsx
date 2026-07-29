@@ -140,12 +140,20 @@ function CtaButtons({ compact = false }: { compact?: boolean }) {
       {/* 1. Кнопка дзвінка: Чистий HTML без JS-функцій (Safari це любить і не блокує) */}
       <a
         href={TEL_LINK}
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-soft select-none"
+        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-soft touch-manipulation select-none sm:hidden"
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
-        <Phone className="h-5 w-5" />
-        <span className="sm:hidden">Забронювати альтанку</span>
-        <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
+        <Phone className="h-4 w-4" />
+        <span>Забронювати</span>
+      </a>
+
+      {/* Номер телефону — ТІЛЬКИ для ПК (на мобільному прихований за допомогою hidden sm:inline-flex) */}
+      <a
+        href={TEL_LINK}
+        className="hidden sm:inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-soft hover:opacity-90 transition-opacity select-none"
+      >
+        <Phone className="h-4 w-4" />
+        <span>{PHONE_DISPLAY}</span>
       </a>
 
       {/* 2. Кнопка Telegram: Стандартне посилання https://t.me/ без target="_blank" */}
@@ -484,16 +492,22 @@ function Index() {
               </div>
 
               <div className="mt-5 flex flex-wrap gap-4">
+                
+               {/* Telegram (на ПК виглядає широким, соковитим і вирівняним) */}
                 <a
                   href={TELEGRAM_LINK}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-bold text-primary-foreground hover:opacity-90 transition-opacity"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-bold text-primary-foreground hover:opacity-90 transition-opacity shadow-soft"
                 >
                   <MessageCircle className="h-5 w-5" />
-                  Telegram
+                  Написати в Telegram
                 </a>
+
+                {/* Забронювати (видима ТІЛЬКИ на смартфоні, на ПК прихована) */}
                 <a
                   href={TEL_LINK}
-                  className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-6 py-3.5 text-base font-bold text-cream touch-manipulation select-none hover:bg-cream/10 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-6 py-3.5 text-base font-bold text-cream touch-manipulation select-none hover:bg-cream/10 transition-colors sm:hidden"
                 >
                   <Phone className="h-5 w-5" />
                   Забронювати
