@@ -138,16 +138,19 @@ function CtaButtons({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`flex flex-col gap-2 ${compact ? "" : "items-center sm:items-start"}`}>
       <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
-        {/* Кнопка дзвінка / бронювання */}
+        {/* Кнопка бронювання: слово зверху, номер знизу всередині однієї кнопки */}
         <a
           href={TEL_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-soft hover:opacity-90 transition-opacity select-none touch-manipulation"
+          className="inline-flex shrink-0 flex-col items-center justify-center rounded-2xl bg-primary px-6 py-2.5 text-primary-foreground shadow-soft hover:opacity-90 transition-opacity select-none touch-manipulation text-center"
           style={{ WebkitTapHighlightColor: "transparent" }}
         >
-          <Phone className="h-4 w-4 shrink-0" />
-          <span>Забронювати ({PHONE_DISPLAY})</span>
+          <span className="flex items-center gap-1.5 text-sm font-bold leading-tight">
+            <Phone className="h-3.5 w-3.5 shrink-0" />
+            Забронювати
+          </span>
+          <span className="text-xs opacity-90 leading-tight mt-0.5">{PHONE_DISPLAY}</span>
         </a>
 
         {/* Кнопка Telegram */}
@@ -163,10 +166,10 @@ function CtaButtons({ compact = false }: { compact?: boolean }) {
         </a>
       </div>
 
-      {/* Підказка для TikTok або дублювання контакту текстом */}
-      <span className="text-xs text-muted-foreground px-1">
-        Або напишіть нам напряму в Telegram: <strong className="text-foreground">@PashaTimoshenko</strong>
-      </span>
+      {/* Маленький юзернейм під телеграмом */}
+      <div className={`text-xs text-muted-foreground ${compact ? "" : "text-center sm:text-left"}`}>
+        Або у Telegram: <span className="font-medium text-foreground">@PashaTimoshenok</span>
+      </div>
     </div>
   );
 }
