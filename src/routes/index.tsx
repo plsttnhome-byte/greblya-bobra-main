@@ -137,22 +137,23 @@ const REVIEWS = [
 function CtaButtons({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
-  {/* Кнопка дзвінка (працює і на мобільних, і на ПК, і показує сам номер!) */}
-  <a
-    href={TEL_LINK}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-soft hover:opacity-90 transition-opacity select-none touch-manipulation"
-    style={{ WebkitTapHighlightColor: "transparent" }}
-  >
-    <Phone className="h-4 w-4 shrink-0" />
-    <span>{PHONE_DISPLAY}</span>
-  </a>
-</div>
+      {/* Кнопка дзвінка */}
+      <a
+        href={TEL_LINK}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-soft hover:opacity-90 transition-opacity select-none touch-manipulation"
+        style={{ WebkitTapHighlightColor: "transparent" }}
+      >
+        <Phone className="h-4 w-4 shrink-0" />
+        <span>{PHONE_DISPLAY}</span>
+      </a>
 
-      {/* 2. Кнопка Telegram: Стандартне посилання https://t.me/ без target="_blank" */}
+      {/* Кнопка Telegram */}
       <a
         href={TELEGRAM_LINK}
+        target="_blank"
+        rel="noopener noreferrer"
         className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary select-none"
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
