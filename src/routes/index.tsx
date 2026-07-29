@@ -136,52 +136,36 @@ const REVIEWS = [
 
 function CtaButtons({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={`flex flex-col gap-2 ${compact ? "" : "items-center sm:items-start"}`}>
-      <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
-        {/* Кнопка бронювання: слово зверху, номер знизу всередині однієї кнопки */}
-        <a
-          href={TEL_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex shrink-0 flex-col items-center justify-center rounded-2xl bg-primary px-6 py-2.5 text-primary-foreground shadow-soft hover:opacity-90 transition-opacity select-none touch-manipulation text-center"
-          style={{ WebkitTapHighlightColor: "transparent" }}
-        >
-          <span className="flex items-center gap-1.5 text-sm font-bold leading-tight">
-            <Phone className="h-3.5 w-3.5 shrink-0" />
-            Забронювати
-          </span>
-          <span className="text-xs opacity-90 leading-tight mt-0.5">{PHONE_DISPLAY}</span>
-        </a>
+    <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
+      {/* 1. Велика кнопка дзвінка / бронювання */}
+      <a
+        href={TEL_LINK}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-primary px-7 py-3.5 text-base font-bold text-primary-foreground shadow-soft hover:opacity-90 transition-opacity select-none touch-manipulation"
+        style={{ WebkitTapHighlightColor: "transparent" }}
+      >
+        <Phone className="h-5 w-5 shrink-0" />
+        <span className="flex flex-col text-left leading-tight">
+          <span className="text-sm font-bold">Забронювати</span>
+          <span className="text-xs font-normal opacity-90">{PHONE_DISPLAY}</span>
+        </span>
+      </a>
 
-        {/* Кнопка Telegram */}
-        <a
-          href={TELEGRAM_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary select-none"
-          style={{ WebkitTapHighlightColor: "transparent" }}
-        >
-          <MessageCircle className="h-4 w-4 text-sky-500" />
-          Написати у Telegram
-        </a>
-      </div>
-
-      {/* Маленький юзернейм під телеграмом */}
-      <div className={`text-xs text-muted-foreground ${compact ? "" : "text-center sm:text-left"}`}>
-        Або у Telegram: <span className="font-medium text-foreground">@PashaTimoshenko</span>
-      </div>
-    </div>
-  );
-}
-
-function SectionDivider() {
-  return (
-    <div className="flex items-center justify-center gap-3 py-2 text-forest/60" aria-hidden="true">
-      <span className="h-px w-16 bg-border" />
-      <Trees className="h-4 w-4" />
-      <Leaf className="h-4 w-4" />
-      <Droplets className="h-4 w-4" />
-      <span className="h-px w-16 bg-border" />
+      {/* 2. Кнопка Telegram з юзернеймом всередині */}
+      <a
+        href={TELEGRAM_LINK}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary select-none"
+        style={{ WebkitTapHighlightColor: "transparent" }}
+      >
+        <MessageCircle className="h-5 w-5 shrink-0 text-sky-500" />
+        <span className="flex flex-col text-left leading-tight">
+          <span className="text-sm font-semibold">Telegram</span>
+          <span className="text-xs text-muted-foreground font-normal">@PashaTimoshenok</span>
+        </span>
+      </a>
     </div>
   );
 }
