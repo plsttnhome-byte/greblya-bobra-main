@@ -136,40 +136,44 @@ const REVIEWS = [
 
 function CtaButtons({ compact = false }: { compact?: boolean }) {
   const handleTelegramClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // Отримуємо username з TELEGRAM_LINK (витягуємо все після t.me/)
-    const username = TELEGRAM_LINK.split("t.me/")[1]?.replace("/", "");
-    
-    // Перевіряємо, чи користувач на мобільному пристрої
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    const username = TELEGRAM_LINK.split("t.me/")[1]?.replace("/", "");
 
     if (isMobile && username) {
       e.preventDefault();
-      // На мобільних відкриваємо напряму додаток Telegram
-      window.location.href = `tg://resolve?domain=PashaTimoshenko`;
+      // На мобільному змінюємо location напряму, без нової вкладки
+      window.location.href = `tg://resolve?domain=${username}`;
+    } else {
+      // На ПК відкриваємо у новій вкладці
+      window.open(TELEGRAM_LINK, "_blank", "noopener,noreferrer");
+      e.preventDefault();
     }
-    // На ПК нічого не перехоплюємо — спрацює звичайне https://t.me/ у новій вкладці
   };
 
   return (
     <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
+      {/* Кнопка дзвінка з повною ізоляцією тапів для Safari */}
       <a
         href={TEL_LINK}
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-soft touch-manipulation select-none"
-        style={{ WebkitTapHighlightColor: "transparent" }}
+        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-soft pointer-events-auto touch-none select-none active:opacity-80"
+        style={{ 
+          WebkitTapHighlightColor: "transparent",
+          WebkitUserSelect: "none"
+        }}
       >
-        <Phone className="h-5 w-5" />
-        <span className="sm:hidden">Забронювати альтанку</span>
-        <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
+        <Phone className="h-5 w-5 pointer-events-none" />
+        <span className="sm:hidden pointer-events-none">Забронювати альтанку</span>
+        <span className="hidden sm:inline pointer-events-none">{PHONE_DISPLAY}</span>
       </a>
 
+      {/* Кнопка Telegram */}
       <a
         href={TELEGRAM_LINK}
         onClick={handleTelegramClick}
-        target="_blank"
-        rel="noopener noreferrer"
         className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary touch-manipulation select-none"
+        style={{ WebkitTapHighlightColor: "transparent" }}
       >
-        <MessageCircle className="h-4 w-4 text-sky-500" />
+        <MessageCircle className="h-4 w-4 text-sky-500 pointer-events-none" />
         Написати у Telegram
       </a>
     </div>
