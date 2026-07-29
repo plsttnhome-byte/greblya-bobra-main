@@ -2,7 +2,7 @@
 export const PHONE_DISPLAY = "+38 (067) 286-69-99";
 export const PHONE_RAW = "+380672866999";
 export const TEL_LINK = `tel:${PHONE_RAW}`;
-export const TELEGRAM_LINK = "https://t.me/PashaTimoshenko";
+export const TELEGRAM_LINK = "tg://resolve?domain=PashaTimoshenko";
 
 export const LAT = 50.3439059;
 export const LNG = 30.1833522;

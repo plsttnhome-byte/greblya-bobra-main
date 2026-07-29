@@ -153,8 +153,8 @@ function CtaButtons({ compact = false }: { compact?: boolean }) {
       {/* Дзвінок: додали onClick={handlePhoneClick} та показуємо номер на ПК */}
       <a
         href={TEL_LINK}
-        onClick={handlePhoneClick}
         className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-soft touch-manipulation select-none"
+        style={{ WebkitTapHighlightColor: "transparent" }}
       >
         <Phone className="h-5 w-5" />
         {/* На мобільному покаже "Забронювати альтанку", а на ПК — сам номер телефону */}
