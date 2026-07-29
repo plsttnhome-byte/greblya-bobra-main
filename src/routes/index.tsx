@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { Lightbox } from "@/components/Lightbox";
+import { SectionDivider } from "@/components/SectionDivider"; // Додали правильний імпорт
 import {
   PHONE_DISPLAY,
   TEL_LINK,
