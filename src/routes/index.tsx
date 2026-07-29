@@ -139,16 +139,18 @@ function CtaButtons({ compact = false }: { compact?: boolean }) {
     <div className={`flex flex-wrap items-center gap-3 ${compact ? "" : "justify-center sm:justify-start"}`}>
       <a
         href={TEL_LINK}
-        className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-5 py-3 text-sm font-bold text-cream touch-manipulation select-none"
+        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-soft touch-manipulation select-none"
       >
         <Phone className="h-5 w-5" />
         Забронювати альтанку
       </a>
       <a
         href={TELEGRAM_LINK}
-        className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary touch-manipulation select-none"
       >
-        <MessageCircle className="h-4 w-4" />
+        <MessageCircle className="h-4 w-4 text-sky-500" />
         Написати у Telegram
       </a>
     </div>
