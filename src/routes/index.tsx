@@ -141,8 +141,6 @@ function CtaButtons({ compact = false }: { compact?: boolean }) {
       {/* 1. Велика кнопка дзвінка / бронювання */}
       <a
         href={TEL_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
         className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-primary px-7 py-3.5 text-base font-bold text-primary-foreground shadow-soft hover:opacity-90 transition-opacity select-none touch-manipulation"
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
