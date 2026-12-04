@@ -1,29 +1,41 @@
-# Welcome to your Lovable project
+# Hreblia Bobra — Recreation Area Website
 
-This project was built with [Lovable](https://lovable.dev).
+## About the Project
 
-## Build with Lovable
+An informational website for a recreation area offering gazebo rentals. The website helps visitors learn about the location, explore available facilities, view photos, check rental conditions, and contact the business for bookings.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Features
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- Information about the recreation area
+- Gazebo rental conditions and pricing
+- Photo gallery
+- Facilities and amenities overview
+- Customer reviews
+- Location map and directions
+- Contact information and booking options
 
-## Development
+## Built With
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
-
-## Built with
-
-- TanStack Start
-- TypeScript
 - React
+- TypeScript
+- TanStack Start
 - Tailwind CSS
+- Lovable
+- GitHub
+- Vercel
+
+## My Role
+
+- Created the initial website using Lovable.
+- Exported the project and continued development locally in VS Code.
+- Modified and adjusted the existing code with AI assistance.
+- Used GitHub to manage the project.
+- Deployed the website on Vercel.
+
+## Project Outcome
+
+The website was developed for a real client. The completed result met the client's expectations and was approved by them.
+
+## Live Website
+
+[https://greblya-bobra-main.vercel.app/](https://greblya-bobra-main.vercel.app/)
